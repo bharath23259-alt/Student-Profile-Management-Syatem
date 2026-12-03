@@ -1,0 +1,41 @@
+const mongoose = require("mongoose");
+
+const studentSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+    rollNumber: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    course: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    role: {
+      type: String,
+      default: "student",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+module.exports = mongoose.model("Student", studentSchema);
